@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johnlloyd Gsite</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .learn-more-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .learn-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Section Styling */
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Group 2 Resources */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            background: linear-gradient(135deg, #f8f9ff, #e8ecff);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .member-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .member-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .member-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Seminars */
+        .seminars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .seminar-card {
+            background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .seminar-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .seminar-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .seminar-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .seminar-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(255, 107, 107, 0.4);
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: linear-gradient(135deg, #fff9e6, #fff3cd);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .profile-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .about-intro h3 {
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .about-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .detail-content h4 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .detail-content p {
+            margin: 0;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .about-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-btn.secondary {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.3);
+        }
+
+        .cta-btn.secondary:hover {
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+        }
+
+        /* Contact */
+        .contact-card {
+            background: linear-gradient(135deg, #f0fff4, #e6fffa);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                justify-content: center;
+            }
+
+            .welcome-title {
+                font-size: 2rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .welcome-banner {
+                padding: 2rem 1rem;
+            }
+
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .member-buttons,
+            .seminar-buttons {
+                flex-direction: column;
+            }
+
+            .member-btn,
+            .seminar-btn {
+                flex: none;
+            }
+
+            .about-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .about-card {
+                padding: 1.5rem;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .cta-btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">Johnlloyd Gsite</div>
+            <nav class="nav-menu">
+                <a href="#home" class="nav-item" onclick="scrollToSection('home')">Home</a>
+                <a href="#about" class="nav-item" onclick="scrollToSection('about')">About</a>
+                <a href="#resources" class="nav-item" onclick="scrollToSection('resources')">Group 2 Resources</a>
+                <a href="#seminars" class="nav-item" onclick="scrollToSection('seminars')">My Seminars</a>
+                <a href="#contact" class="nav-item" onclick="scrollToSection('contact')">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Banner -->
+        <section id="home" class="welcome-banner">
+            <h1 class="welcome-title">Welcome to Johnlloyd Gsite</h1>
+            <p class="welcome-subtitle">Create beautiful, responsive websites with ease. Share your story with the world using our simple and powerful tools.</p>
+            <button class="learn-more-btn" onclick="scrollToSection('resources')">Learn More</button>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-header">
+                        <div class="profile-icon">👨‍💻</div>
+                        <div class="about-intro">
+                            <h3>Hi, I'm Johnlloyd!</h3>
+                            <p class="about-subtitle">TikTok Creator & Computer Science Student</p>
+                        </div>
+                    </div>
+                    
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">🎓</div>
+                            <div class="detail-content">
+                                <h4>Education</h4>
+                                <p>Bachelor of Science in Computer Science - 4B<br>
+                                Passionate about technology and web development</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">📱</div>
+                            <div class="detail-content">
+                                <h4>Content Creator</h4>
+                                <p>TikTok Creator sharing tech tips, coding tutorials, and student life experiences<br>
+                                Building a community of aspiring developers</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">💻</div>
+                            <div class="detail-content">
+                                <h4>Skills & Interests</h4>
+                                <p>Web Development • Mobile Apps • UI/UX Design<br>
+                                Always learning new technologies and sharing knowledge</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-cta">
+                        <button class="cta-btn" onclick="openSocial('tiktok')">🎵 Follow on TikTok</button>
+                        <button class="cta-btn secondary" onclick="scrollToSection('contact')">📧 Get in Touch</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Group 2 Resources -->
+        <section id="resources" class="section">
+            <h2 class="section-title">Group 2 Resources – Members and Materials</h2>
+            <div class="members-grid">
+                <div class="member-card">
+                    <div class="member-name">Member 1 - John Smith</div>
+                    <div class="member-buttons">
+                        <button class="member-btn" onclick="visitGSite('member1')">Visit GSite</button>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-name">Member 2 - Sarah Johnson</div>
+                    <div class="member-buttons">
+                        <button class="member-btn" onclick="visitGSite('member2')">Visit GSite</button>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-name">Member 3 - Mike Davis</div>
+                    <div class="member-buttons">
+                        <button class="member-btn" onclick="visitGSite('member3')">Visit GSite</button>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-name">Member 4 - Emily Wilson</div>
+                    <div class="member-buttons">
+                        <button class="member-btn" onclick="visitGSite('member4')">Visit GSite</button>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-name">Member 5 - David Brown</div>
+                    <div class="member-buttons">
+                        <button class="member-btn" onclick="visitGSite('member5')">Visit GSite</button>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-name">Member 6 - Lisa Garcia</div>
+                    <div class="member-buttons">
+                        <button class="member-btn" onclick="visitGSite('member6')">Visit GSite</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Seminars -->
+        <section id="seminars" class="section">
+            <h2 class="section-title">My Seminars</h2>
+            <div class="seminars-grid">
+                <div class="seminar-card">
+                    <div class="seminar-title">Seminar 1 - Emerging Trends and Innovation in IT</div>
+                    <div class="seminar-buttons">
+                        <button class="seminar-btn" onclick="viewCertificate('seminar1')">Certificate</button>
+                        <button class="seminar-btn" onclick="viewReport('seminar1')">Narrative Report</button>
+                        <button class="seminar-btn" onclick="viewPPT('seminar1')">PowerPoint</button>
+                    </div>
+                </div>
+                <div class="seminar-card">
+                    <div class="seminar-title">Seminar 2 - Cybersecurity & Ethics Issues</div>
+                    <div class="seminar-buttons">
+                        <button class="seminar-btn" onclick="viewCertificate('seminar2')">Certificate</button>
+                        <button class="seminar-btn" onclick="viewReport('seminar2')">Narrative Report</button>
+                        <button class="seminar-btn" onclick="viewPPT('seminar2')">PowerPoint</button>
+                    </div>
+                </div>
+                <div class="seminar-card">
+                    <div class="seminar-title">Seminar 3 - Data Analytics and Artificial Intelligence</div>
+                    <div class="seminar-buttons">
+                        <button class="seminar-btn" onclick="viewCertificate('seminar3')">Certificate</button>
+                        <button class="seminar-btn" onclick="viewReport('seminar3')">Narrative Report</button>
+                        <button class="seminar-btn" onclick="viewPPT('seminar3')">PowerPoint</button>
+                    </div>
+                </div>
+                <div class="seminar-card">
+                    <div class="seminar-title">Seminar 4 - Cloud Computing, DevOps, and Modern</div>
+                    <div class="seminar-buttons">
+                        <button class="seminar-btn" onclick="viewCertificate('seminar4')">Certificate</button>
+                        <button class="seminar-btn" onclick="viewReport('seminar4')">Narrative Report</button>
+                        <button class="seminar-btn" onclick="viewPPT('seminar4')">PowerPoint</button>
+                    </div>
+                </div>
+                <div class="seminar-card">
+                    <div class="seminar-title">Seminar 5 - Tech Entrep and Startups in the IT Industry</div>
+                    <div class="seminar-buttons">
+                        <button class="seminar-btn" onclick="viewCertificate('seminar5')">Certificate</button>
+                        <button class="seminar-btn" onclick="viewReport('seminar5')">Narrative Report</button>
+                        <button class="seminar-btn" onclick="viewPPT('seminar5')">PowerPoint</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-card">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>📧 Email:</strong> jlpelo388.pbox@parsu.edu.ph
+                    </div>
+                    <div class="contact-item">
+                        <strong>📱 Phone:</strong> 09513012148
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-btn" onclick="openSocial('facebook')">📘 Facebook</a>
+                    <a href="#" class="social-btn" onclick="openSocial('linkedin')">💼 LinkedIn</a>
+                    <a href="#" class="social-btn" onclick="openSocial('drive')">📁 Google Drive</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Navigation functionality
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Group 2 Resources functionality
+        function visitGSite(member) {
+            alert(`Opening ${member}'s Google Site...`);
+            // In a real implementation, this would open the member's actual site
+        }
+
+        function downloadPPT(member) {
+            alert(`Downloading PowerPoint presentation for ${member}...`);
+            // In a real implementation, this would trigger a file download
+        }
+
+        function takeQuiz(member) {
+            alert(`Starting quiz for ${member}...`);
+            // In a real implementation, this would open a quiz interface
+        }
+
+        // Seminars functionality
+        function viewCertificate(seminar) {
+            if (seminar === 'seminar1') {
+                window.open('https://drive.google.com/file/d/1qA70Re1Xh4Rf2P5h6pzjugfsOO3DmInb/view', '_blank', 'noopener,noreferrer');
+            } else if (seminar === 'seminar2') {
+                window.open('https://drive.google.com/file/d/1bRJ7v7zHRRyHCysGoJWMdhO1fUs03gNq/view', '_blank', 'noopener,noreferrer');
+            } else if (seminar === 'seminar5') {
+                window.open('https://drive.google.com/file/d/1DKifjvqzYt8ELrtbv7WnJgKCKRV5DIyK/view', '_blank', 'noopener,noreferrer');
+            } else {
+                alert(`Opening certificate for ${seminar}...`);
+                // In a real implementation, this would display or download the certificate
+            }
+        }
+
+        function viewReport(seminar) {
+            if (seminar === 'seminar2') {
+                window.open('https://drive.google.com/file/d/16jxxKTyMQHlrh8vdzuFhwvMI6fVU1gLn/view', '_blank', 'noopener,noreferrer');
+            } else {
+                alert(`Opening narrative report for ${seminar}...`);
+                // In a real implementation, this would display or download the report
+            }
+        }
+
+        function viewPPT(seminar) {
+            if (seminar === 'seminar1') {
+                window.open('https://drive.google.com/file/d/1oYYIzKuCfHLnpM9-srxQaYApowQ9FXfp/view', '_blank', 'noopener,noreferrer');
+            } else if (seminar === 'seminar2') {
+                window.open('https://docs.google.com/presentation/d/1xcvlEAVPWsUICYHzStJBcysnbDt2-2hC/edit?slide=id.p1#slide=id.p1', '_blank', 'noopener,noreferrer');
+            } else {
+                alert(`Opening PowerPoint for ${seminar}...`);
+                // In a real implementation, this would display or download the presentation
+            }
+        }
+
+        // Contact functionality
+        function openSocial(platform) {
+            const urls = {
+                facebook: 'https://facebook.com',
+                linkedin: 'https://linkedin.com',
+                drive: 'https://drive.google.com',
+                tiktok: 'https://tiktok.com'
+            };
+            
+            if (urls[platform]) {
+                window.open(urls[platform], '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        // Smooth scrolling for navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling behavior
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    scrollToSection(targetId);
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988305d8f447b9f0',t:'MTc1OTM5NTc2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
